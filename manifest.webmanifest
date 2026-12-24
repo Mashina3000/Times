@@ -1,12 +1,27 @@
 {
+  "id": "./",
   "name": "TIMES — время в деталях",
   "short_name": "TIMES",
-  "description": "Часы, секундомер, таймер, будильники и календарь.",
+  "description": "Часы, секундомер, таймер, будильники, компас и календарь.",
   "lang": "ru",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#171916",
   "theme_color": "#171916",
-  "icons": []
+  "icons": [
+    {
+      "src": "./icons/times-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/times-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }
