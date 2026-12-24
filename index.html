@@ -108,24 +108,75 @@ html,body{max-width:100%;overflow-x:hidden;}
  .alarm-form .field input{font-size:14px;padding:10px;}
 }
 
+
+/* Left-side tool drawer and compass/level */
+.menu-toggle{display:none;min-width:46px;font-size:19px;flex:none;}
+.drawer-backdrop{display:none;}
+.compass-dial{position:relative;width:min(100%,290px);aspect-ratio:1;border:1px solid var(--line);border-radius:50%;margin:28px auto;background:radial-gradient(circle,var(--panel2),var(--bg));box-shadow:inset 0 0 0 9px #ffffff04;}
+.compass-dial:before,.compass-dial:after{content:"";position:absolute;background:var(--line);left:50%;top:8%;bottom:8%;width:1px;transform:translateX(-50%);}
+.compass-dial:after{top:50%;left:8%;right:8%;bottom:auto;width:auto;height:1px;transform:none;}
+.compass-mark{position:absolute;z-index:2;font:12px 'DM Mono',monospace;color:var(--muted);}
+.compass-mark.north{top:13px;left:50%;transform:translateX(-50%);color:var(--danger);}
+.compass-mark.south{bottom:13px;left:50%;transform:translateX(-50%);}
+.compass-mark.east{right:15px;top:50%;transform:translateY(-50%);}
+.compass-mark.west{left:15px;top:50%;transform:translateY(-50%);}
+.compass-needle{position:absolute;inset:18%;z-index:3;transition:transform .12s linear;}
+.compass-needle:before{content:"";position:absolute;left:50%;top:2%;height:48%;width:3px;background:var(--danger);clip-path:polygon(50% 0,100% 100%,0 100%);transform:translateX(-50%);}
+.compass-needle:after{content:"";position:absolute;left:50%;bottom:2%;height:48%;width:3px;background:var(--muted);clip-path:polygon(50% 100%,100% 0,0 0);transform:translateX(-50%);}
+.compass-center{position:absolute;z-index:4;width:12px;height:12px;left:50%;top:50%;border-radius:50%;background:var(--accent);border:2px solid var(--panel);transform:translate(-50%,-50%);}
+.compass-reading{text-align:center;font:26px 'DM Mono',monospace;margin-top:8px;}
+.sensor-status{text-align:center;font-size:11px;margin-top:12px;}
+.level-frame{position:relative;width:min(100%,290px);aspect-ratio:1;margin:28px auto;border:1px solid var(--line);border-radius:50%;background:radial-gradient(circle,var(--panel2),var(--bg));overflow:hidden;}
+.level-crosshair{position:absolute;inset:12%;border:1px solid var(--line);border-radius:50%;}
+.level-crosshair:before,.level-crosshair:after{content:"";position:absolute;background:var(--line);}
+.level-crosshair:before{width:1px;top:0;bottom:0;left:50%;}
+.level-crosshair:after{height:1px;left:0;right:0;top:50%;}
+.level-bubble{position:absolute;left:50%;top:50%;width:34px;height:34px;border-radius:50%;border:2px solid var(--accent);background:#c5a66b35;box-shadow:0 0 0 5px #c5a66b12;transform:translate(-50%,-50%);transition:transform .08s linear;}
+.level-values{display:flex;justify-content:space-between;gap:12px;font-size:11px;color:var(--muted);}
+.level-values strong{display:block;color:var(--text);font:16px 'DM Mono',monospace;margin-top:5px;}
+.sensor-actions{margin-top:20px;min-height:0;}
+@media(max-width:620px){
+ .menu-toggle{display:inline-flex;}
+ .topbar{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:9px;align-items:center;}
+ .topbar>.eyebrow{min-width:0;font-size:9px;letter-spacing:.1em;line-height:1.4;}
+ .top-actions{gap:6px;}
+ .sidebar{position:fixed;z-index:31;left:0;top:0;bottom:0;right:auto;width:min(82vw,310px);height:100dvh;padding:25px 16px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:28px;border-right:1px solid var(--line);border-top:0;transform:translateX(-105%);transition:transform .22s ease;box-shadow:var(--shadow);overflow-y:auto;}
+ .sidebar .brand{display:block;text-align:left;padding:0 10px;}
+ .sidebar .brand-name{font-size:27px;}
+ .sidebar .brand-sub,.sidebar .nav-label,.sidebar .nav button span,.sidebar .side-bottom{display:block;}
+ .sidebar .nav-label{padding:0 12px 10px;}
+ .sidebar .nav{height:auto;display:grid;grid-template-columns:1fr;align-items:stretch;overflow:visible;}
+ .sidebar .nav button{flex:none;min-width:0;width:100%;min-height:48px;display:flex;flex-direction:row;justify-content:flex-start;gap:13px;padding:12px;font-size:13px;}
+ .sidebar .nav button span{display:block;}
+ .sidebar .nav svg{width:19px;height:19px;}
+ .sidebar .side-bottom{margin-top:auto;}
+ body.drawer-open .sidebar{transform:translateX(0);}
+ .drawer-backdrop{display:block;position:fixed;z-index:30;inset:0;background:#0009;opacity:0;visibility:hidden;transition:opacity .22s ease,visibility .22s ease;}
+ body.drawer-open .drawer-backdrop{opacity:1;visibility:visible;}
+ body.drawer-open{overflow:hidden;}
+ .compass-dial,.level-frame{width:min(78vw,290px);}
+}
+@media(prefers-reduced-motion:reduce){.sidebar,.drawer-backdrop{transition:none;}}
+
 </style>
 </head>
 <body>
 <div class="shell">
-<aside class="sidebar">
+<div class="drawer-backdrop" id="drawer-backdrop"></div><aside class="sidebar" id="sidebar">
  <div class="brand"><div class="brand-name">TIMES</div><div class="brand-sub">TIME, IN ITS FINEST FORM</div></div>
  <div><div class="nav-label">ИНСТРУМЕНТЫ</div><nav class="nav" id="nav">
   <button class="active" data-view="home"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Часы</span></button>
   <button data-view="stopwatch"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 13l4-3M9 2h6M12 5V3"/></svg><span>Секундомер</span></button>
   <button data-view="timer"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 13V8M9 2h6"/></svg><span>Таймер</span></button>
   <button data-view="alarms"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4M5 3 2 6M19 3l3 3"/></svg><span>Будильник</span></button>
+  <button data-view="compass"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2.2 4.8-4.8 2.2 2.2-4.8z"/></svg><span>Компас и уровень</span></button>
   <button data-view="calendar"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span>Календарь</span></button>
   <button data-view="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.8Z"/></svg><span>Настройки</span></button>
  </nav></div>
  <div class="side-bottom">ТИШИНА. ТОЧНОСТЬ. ВРЕМЯ.<br>© TIMES <span id="year"></span></div>
 </aside>
 <main class="main">
- <header class="topbar"><div class="eyebrow" id="top-date">ЛОКАЛЬНОЕ ВРЕМЯ</div><div class="top-actions"><button class="icon-btn" id="format-toggle" title="Переключить формат времени">24H</button><button class="icon-btn" id="fullscreen" title="Полный экран">⛶</button></div></header>
+ <header class="topbar"><button class="icon-btn menu-toggle" id="menu-toggle" aria-label="Открыть меню инструментов" aria-expanded="false">☰</button><div class="eyebrow" id="top-date">ЛОКАЛЬНОЕ ВРЕМЯ</div><div class="top-actions"><button class="icon-btn" id="format-toggle" title="Переключить формат времени">24H</button><button class="icon-btn" id="fullscreen" title="Полный экран">⛶</button></div></header>
  <section class="view active" id="view-home">
   <div class="home-grid">
    <div class="panel clock-panel">
@@ -154,6 +205,23 @@ html,body{max-width:100%;overflow-x:hidden;}
   <div class="view-heading"><div><div class="section-kicker">ИНСТРУМЕНТ · 03</div><h1>Будильники</h1><p>Создавайте расписание и включайте нужные сигналы.</p></div></div>
   <div class="panel tool-panel"><div class="section-kicker">НОВЫЙ БУДИЛЬНИК</div><form class="alarm-form" id="alarm-form"><div class="field"><label for="alarm-time">Время</label><input id="alarm-time" type="time" value="07:00" required></div><div class="field"><label for="alarm-label">Название</label><input id="alarm-label" maxlength="40" placeholder="Например, Подъём"></div><button class="primary" type="submit">ДОБАВИТЬ</button></form><div class="divider"></div><div class="section-kicker">ВАШИ БУДИЛЬНИКИ</div><div class="list" id="alarm-list"><div class="empty">Пока нет будильников. Добавьте первый выше.</div></div></div>
   <p class="footer-credit">Примечание: сигнал работает, пока TIMES открыт в браузере. Уведомления и звук зависят от разрешений браузера и настроек устройства. Закрытая вкладка не гарантирует срабатывание.</p>
+ </section>
+ <section class="view" id="view-compass">
+  <div class="view-heading"><div><div class="section-kicker">ИНСТРУМЕНТ · 05</div><h1>Компас и уровень</h1><p>Направление по датчику устройства и пузырьковый уровень.</p></div></div>
+  <div class="tool-grid">
+   <div class="panel tool-panel compass-panel">
+    <div class="section-kicker">КОМПАС</div>
+    <div class="compass-dial" id="compass-dial"><div class="compass-mark north">С</div><div class="compass-mark east">В</div><div class="compass-mark south">Ю</div><div class="compass-mark west">З</div><div class="compass-needle" id="compass-needle"><i></i></div><div class="compass-center"></div></div>
+    <div class="compass-reading" id="compass-reading">—°</div><div class="muted sensor-status" id="compass-status">Нажмите «Включить датчики»</div>
+   </div>
+   <div class="panel tool-panel">
+    <div class="section-kicker">ПУЗЫРЬКОВЫЙ УРОВЕНЬ</div>
+    <div class="level-frame" id="level-frame"><div class="level-crosshair"></div><div class="level-bubble" id="level-bubble"></div></div>
+    <div class="level-values"><span>Наклон X <strong id="level-x">0.0°</strong></span><span>Наклон Y <strong id="level-y">0.0°</strong></span></div>
+    <div class="muted sensor-status" id="level-status">Положите устройство ровно</div>
+   </div>
+  </div>
+  <div class="panel tool-panel sensor-actions"><p class="muted" style="font-size:12px;line-height:1.7;margin-top:0">Для работы нужны датчики движения и ориентации. На некоторых устройствах браузер запросит разрешение; компас может быть недоступен или иметь погрешность.</p><div class="controls" style="justify-content:start"><button class="primary" id="sensor-enable">ВКЛЮЧИТЬ ДАТЧИКИ</button><button class="secondary" id="sensor-calibrate">КАЛИБРОВКА НУЛЯ</button></div></div>
  </section>
  <section class="view" id="view-calendar">
   <div class="view-heading"><div><div class="section-kicker">ИНСТРУМЕНТ · 04</div><h1>Календарь</h1><p>Месяц, даты и личные заметки на выбранный день.</p></div></div>
@@ -188,7 +256,11 @@ function fmtTime(d,sec=settings.seconds){return new Intl.DateTimeFormat('ru-RU',
 function pad(n){return String(n).padStart(2,'0')}
 function updateClock(){const d=new Date(),h=d.getHours(),m=d.getMinutes(),s=d.getSeconds();$('#digital').textContent=fmtTime(d);$('#mini-time').textContent=fmtTime(d,false);$('#date-line').textContent=new Intl.DateTimeFormat('ru-RU',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(d);$('#mini-date').textContent=new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',year:'numeric'}).format(d);$('#today-weekday').textContent=new Intl.DateTimeFormat('ru-RU',{weekday:'long'}).format(d);$('#top-date').textContent=new Intl.DateTimeFormat('ru-RU',{weekday:'long',day:'numeric',month:'long'}).format(d).toUpperCase();const zone=Intl.DateTimeFormat().resolvedOptions().timeZone||'LOCAL';$('#zone-label').textContent=zone.toUpperCase();$('#mini-zone').textContent=zone.split('/').pop().replaceAll('_',' ');$('#hour-hand').style.transform='translateX(-50%) rotate('+(h%12*30+m*.5)+'deg)';$('#minute-hand').style.transform='translateX(-50%) rotate('+(m*6+s*.1)+'deg)';$('#second-hand').style.transform='translateX(-50%) rotate('+(s*6)+'deg)';}
 function buildFace(){const romans=['XII','I','II','III','IV','V','VI','VII','VIII','IX','X','XI'];const r=$('#romans'),t=$('#ticks');romans.forEach((v,i)=>{const a=i*Math.PI/6-Math.PI/2,el=document.createElement('span');el.textContent=v;el.style.left=(50+40*Math.cos(a))+'%';el.style.top=(50+40*Math.sin(a))+'%';r.append(el)});for(let i=0;i<60;i++){const a=i*6,el=document.createElement('i');el.className='tick';el.style.height=i%5===0?'11px':'5px';el.style.width=i%5===0?'2px':'1px';el.style.transform='translate(-50%,-50%) rotate('+a+'deg) translateY(-46cqw)';t.append(el)}}
-function navigate(name){$$('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+name));$$('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===name));if(name==='calendar')renderCalendar();if(name==='alarms')renderAlarms();window.scrollTo({top:0,behavior:'smooth'})}
+function closeDrawer(){document.body.classList.remove('drawer-open');$('#menu-toggle').setAttribute('aria-expanded','false')}
+function navigate(name){$('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+name));$('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===name));if(name==='calendar')renderCalendar();if(name==='alarms')renderAlarms();if(name==='compass'){}closeDrawer();window.scrollTo({top:0,behavior:'smooth'})}
+$('#menu-toggle').onclick=()=>{const open=!document.body.classList.contains('drawer-open');document.body.classList.toggle('drawer-open',open);$('#menu-toggle').setAttribute('aria-expanded',String(open))};
+$('#drawer-backdrop').onclick=closeDrawer;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
 $('#nav').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b)navigate(b.dataset.view)});
 $$('[data-go]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.go)));
 $('#format-toggle').onclick=()=>{settings.format24=!settings.format24;saveSettings();updateClock()};
@@ -229,6 +301,15 @@ $('#save-note').onclick=()=>{const v=$('#event-note').value.trim(),k=dateKey(sel
 $('#clear-note').onclick=()=>{$('#event-note').value='';delete notes[dateKey(selected)];store.set('notes',notes);renderCalendar();toast('Заметка удалена')};
 $('#notify-permission').onclick=async()=>{if(!('Notification'in window)){toast('Уведомления не поддерживаются этим браузером');return}try{const p=await Notification.requestPermission();toast(p==='granted'?'Уведомления разрешены':p==='denied'?'Уведомления заблокированы':'Разрешение не выдано')}catch{toast('Не удалось запросить разрешение')}};
 $('#clear-data').onclick=()=>{if(confirm('Удалить все будильники, заметки и настройки TIMES на этом устройстве?')){localStorage.removeItem('times_settings');localStorage.removeItem('times_alarms');localStorage.removeItem('times_notes');settings={format24:true,seconds:true,sound:true,dark:true,accent:'#c5a66b'};alarms=[];notes={};applySettings();renderAlarms();renderCalendar();toast('Локальные данные сброшены')}};
+/* Device compass and spirit level */
+let sensorHeading=null,sensorBeta=0,sensorGamma=0,headingOffset=0,levelOffsetX=0,levelOffsetY=0,sensorsActive=false;
+function cardinal(deg){return ['С','СВ','В','ЮВ','Ю','ЮЗ','З','СЗ'][Math.round((((deg%360)+360)%360)/45)%8]}
+function setHeading(deg){if(!Number.isFinite(deg))return;sensorHeading=((deg-headingOffset)%360+360)%360;$('#compass-reading').textContent=Math.round(sensorHeading)+'° · '+cardinal(sensorHeading);$('#compass-needle').style.transform='rotate('+sensorHeading+'deg)';$('#compass-status').textContent='Датчик ориентации активен'}
+function onOrientation(e){let h=Number.isFinite(e.webkitCompassHeading)?e.webkitCompassHeading:(Number.isFinite(e.alpha)?(360-e.alpha):null);if(h!==null)setHeading(h)}
+function onMotion(e){const a=e.accelerationIncludingGravity;if(!a)return;let beta=Number.isFinite(e.rotationRate?.beta)?e.rotationRate.beta:null;const x=Number.isFinite(e.beta)?e.beta:(Number.isFinite(a.y)&&Number.isFinite(a.z)?Math.atan2(a.y,a.z)*180/Math.PI:null);const y=Number.isFinite(e.gamma)?e.gamma:(Number.isFinite(a.x)&&Number.isFinite(a.z)?Math.atan2(a.x,a.z)*180/Math.PI:null);if(x===null||y===null)return;sensorBeta=x;sensorGamma=y;const lx=Math.max(-45,Math.min(45,x-levelOffsetX)),ly=Math.max(-45,Math.min(45,y-levelOffsetY));$('#level-x').textContent=lx.toFixed(1)+'°';$('#level-y').textContent=ly.toFixed(1)+'°';const max=65,px=Math.max(-1,Math.min(1,ly/25))*max,py=Math.max(-1,Math.min(1,lx/25))*max;$('#level-bubble').style.transform='translate(calc(-50% + '+px+'px),calc(-50% + '+py+'px))';$('#level-status').textContent=Math.abs(lx)<1&&Math.abs(ly)<1?'Положение ровное':'Есть наклон'}
+async function enableSensors(){try{let granted=true;if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function')granted=(await DeviceOrientationEvent.requestPermission())==='granted';if(granted&&typeof DeviceMotionEvent!=='undefined'&&typeof DeviceMotionEvent.requestPermission==='function')granted=(await DeviceMotionEvent.requestPermission())==='granted';if(!granted){toast('Разрешение на датчики не выдано');return}window.addEventListener('deviceorientation',onOrientation,true);window.addEventListener('deviceorientationabsolute',onOrientation,true);window.addEventListener('devicemotion',onMotion,true);sensorsActive=true;$('#compass-status').textContent='Ожидание данных компаса…';$('#level-status').textContent='Ожидание данных уровня…';toast('Датчики включены')}catch(err){$('#compass-status').textContent='Не удалось включить датчики';$('#level-status').textContent='Проверьте разрешения браузера';toast('Датчики недоступны в этом браузере')}}
+$('#sensor-enable').onclick=enableSensors;
+$('#sensor-calibrate').onclick=()=>{if(sensorHeading!==null)headingOffset=(headingOffset+sensorHeading)%360;levelOffsetX=sensorBeta;levelOffsetY=sensorGamma;$('#level-x').textContent='0.0°';$('#level-y').textContent='0.0°';$('#level-bubble').style.transform='translate(-50%,-50%)';toast('Нулевая точка установлена')};
 if('serviceWorker'in navigator&&location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
 })();
 </script>
