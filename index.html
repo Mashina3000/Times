@@ -88,6 +88,26 @@ button:disabled{opacity:.42;cursor:not-allowed;transform:none;}
  button{transition:none;}
 }
 
+
+/* Fix alarm form overflow on narrow/mobile viewports */
+html,body{max-width:100%;overflow-x:hidden;}
+.main,.shell,.panel{min-width:0;}
+.field{min-width:0;width:100%;}
+.field input,.field select{min-width:0;max-width:100%;width:100%;}
+.alarm-form{min-width:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;}
+.alarm-form>*{min-width:0;max-width:100%;}
+.alarm-form input{width:100%;min-width:0;}
+@media(max-width:620px){
+ .alarm-form{grid-template-columns:minmax(0,1fr);gap:12px;width:100%;}
+ .alarm-form .field{grid-column:1;min-width:0;}
+ .alarm-form input{width:100%;min-width:0;}
+ .alarm-form button{grid-column:1;width:100%;max-width:100%;min-width:0;}
+}
+@media(max-width:380px){
+ .alarm-form{grid-template-columns:minmax(0,1fr);}
+ .alarm-form .field input{font-size:14px;padding:10px;}
+}
+
 </style>
 </head>
 <body>
