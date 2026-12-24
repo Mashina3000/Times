@@ -260,8 +260,8 @@ function closeDrawer(){document.body.classList.remove('drawer-open');const toggl
 function navigate(name){
  const target=document.getElementById('view-'+name);
  if(!target||!target.classList.contains('view')){console.warn('TIMES: unknown view',name);return false}
- $('.view').forEach(v=>{const active=v===target;v.classList.toggle('active',active);v.setAttribute('aria-hidden',String(!active))});
- $('[data-view]').forEach(b=>{const active=b.dataset.view===name;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ $$('.view').forEach(v=>{const active=v===target;v.classList.toggle('active',active);v.setAttribute('aria-hidden',String(!active))});
+ $$('[data-view]').forEach(b=>{const active=b.dataset.view===name;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  if(name==='calendar')renderCalendar();
  if(name==='alarms')renderAlarms();
  closeDrawer();
