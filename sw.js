@@ -1,4 +1,4 @@
-const CACHE = "times-shell-v3";
+const CACHE = "times-shell-v4";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest"];
 
 self.addEventListener("install", event => {
