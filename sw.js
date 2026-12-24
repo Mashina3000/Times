@@ -1,9 +1,10 @@
-const CACHE = "times-shell-v5";
+const CACHE = "times-shell-v6";
 const ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./icons/times-192.svg",
+  "./icons/times-192.png",
   "./icons/times-512.svg"
 ];
 
