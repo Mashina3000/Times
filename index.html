@@ -14,6 +14,80 @@
 @media(max-width:900px){.shell{grid-template-columns:76px 1fr}.sidebar{padding:24px 10px}.brand{padding:0;text-align:center}.brand-name{font-size:18px}.brand-sub,.nav-label,.nav button span,.side-bottom{display:none}.nav button{justify-content:center;padding:13px}.home-grid{grid-template-columns:1fr}.right-stack{grid-template-columns:1fr 1fr}.clock-panel{min-height:520px}}
 @media(max-width:620px){.shell{display:block}.sidebar{position:fixed;z-index:10;bottom:0;left:0;right:0;height:65px;border-right:0;border-top:1px solid var(--line);padding:5px 8px;display:block}.brand{display:none}.nav{height:100%;display:flex;justify-content:space-around;align-items:center;gap:0}.nav button{flex:1;display:flex;flex-direction:column;gap:3px;padding:7px 2px;font-size:9px}.nav button span{display:block}.nav svg{width:18px;height:18px}.main{padding:20px 15px 90px}.topbar{margin-bottom:22px}.right-stack,.tool-grid,.calendar-lower,.settings-grid{grid-template-columns:1fr}.clock-panel{min-height:460px;padding:18px}.clock-face{width:min(88vw,350px);margin:24px auto}.view-heading{align-items:start;flex-direction:column}.alarm-form{grid-template-columns:1fr 1fr}.alarm-form button{grid-column:1/-1}.calendar-panel{padding:15px}.calendar-grid{gap:2px}.calendar-grid div{padding:9px 1px}.day{min-height:38px}.tool-value{margin:30px 0 25px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* Responsive controls and touch targets */
+button,.switch{ -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+button{min-height:44px; transition:background-color .16s ease,border-color .16s ease,color .16s ease,transform .16s ease;}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent2);outline-offset:3px;}
+button:disabled{opacity:.42;cursor:not-allowed;transform:none;}
+.primary,.secondary,.danger,.small-btn,.icon-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;line-height:1.2;}
+.primary:hover{filter:brightness(1.07);}
+.primary:active,.secondary:active,.danger:active,.small-btn:active,.icon-btn:active{transform:translateY(1px);}
+.nav button{min-height:46px;}
+.switch{width:44px;height:26px;min-height:26px;}
+.switch:before{width:20px;height:20px;top:3px;left:3px;}
+.switch:checked:before{left:21px;}
+.field input,.field select{min-height:46px;width:100%;}
+.timer-inputs input{min-height:48px;}
+.day{min-height:44px;}
+@media (min-width:621px) and (max-width:1100px){
+ .main{padding-left:clamp(18px,3vw,34px);padding-right:clamp(18px,3vw,34px);}
+ .home-grid{grid-template-columns:minmax(0,1.15fr) minmax(250px,.85fr);}
+ .clock-panel{min-height:500px;}
+ .clock-face{width:min(100%,360px);}
+ .right-stack{grid-template-columns:1fr;}
+}
+@media (max-width:900px) and (min-width:621px){
+ .shell{grid-template-columns:76px minmax(0,1fr);}
+ .sidebar{position:sticky;top:0;height:100dvh;align-self:start;}
+ .nav button{min-height:52px;}
+}
+@media(max-width:620px){
+ .sidebar{height:calc(68px + env(safe-area-inset-bottom));padding:5px 8px calc(5px + env(safe-area-inset-bottom));}
+ .nav{justify-content:flex-start;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;}
+ .nav::-webkit-scrollbar{display:none;}
+ .nav button{flex:0 0 68px;min-width:68px;min-height:54px;padding:5px 3px;gap:4px;font-size:10px;}
+ .nav svg{width:19px;height:19px;flex:none;}
+ .main{padding:18px 14px calc(100px + env(safe-area-inset-bottom));}
+ .top-actions{gap:7px;}
+ .icon-btn{min-width:44px;min-height:44px;padding:8px;}
+ .clock-panel{min-height:0;}
+ .clock-face{width:min(86vw,350px);}
+ .clock-footer{gap:10px;flex-wrap:wrap;font-size:10px;}
+ .tool-panel{min-height:0;padding:20px;}
+ .controls{gap:8px;}
+ .controls button{flex:1 1 105px;}
+ .alarm-form{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
+ .alarm-form button{grid-column:1/-1;width:100%;}
+ .list-item{padding:12px;min-width:0;}
+ .list-item>div{min-width:0;}
+ .list-item .danger{padding:10px 12px;font-size:10px;}
+ .calendar-head .secondary{min-width:46px;}
+ .calendar-grid{gap:3px;}
+ .calendar-grid .day{width:100%;padding:7px 0;}
+ .setting{padding:14px;min-height:72px;}
+}
+@media(max-width:380px){
+ .main{padding-left:10px;padding-right:10px;}
+ .clock-panel{padding:14px;}
+ .clock-face{width:min(84vw,310px);}
+ .clock-digital{font-size:clamp(25px,8vw,34px);}
+ .nav button{flex-basis:62px;min-width:62px;font-size:9px;}
+ .timer-inputs{gap:5px;}
+ .timer-inputs input{width:min(22vw,72px);padding:8px 4px;}
+ .calendar-panel{padding:10px;}
+ .calendar-grid div{font-size:11px;}
+ .calendar-grid .weekday{font-size:9px;}
+ .list-item .danger{padding:8px;font-size:9px;}
+}
+@media(hover:none){
+ .nav button:hover,.small-btn:hover,.icon-btn:hover,.secondary:hover{background-color:initial;}
+ button{ -webkit-user-select:none; user-select:none;}
+}
+@media(prefers-reduced-motion:reduce){
+ button{transition:none;}
+}
+
 </style>
 </head>
 <body>
