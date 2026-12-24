@@ -1,0 +1,12 @@
+{
+  "name": "TIMES — время в деталях",
+  "short_name": "TIMES",
+  "description": "Часы, секундомер, таймер, будильники и календарь.",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#171916",
+  "theme_color": "#171916",
+  "icons": []
+}
