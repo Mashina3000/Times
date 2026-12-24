@@ -1,11 +1,12 @@
-const CACHE = "times-shell-v6";
+const CACHE = "times-shell-v7";
 const ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./icons/times-192.svg",
   "./icons/times-192.png",
-  "./icons/times-512.svg"
+  "./icons/times-512.svg",
+  "./icons/times-512.png"
 ];
 
 self.addEventListener("install", event => {
