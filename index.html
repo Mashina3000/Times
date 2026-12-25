@@ -10,21 +10,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#171916">
-<meta name="description" content="TIMES — бесплатные онлайн-часы с точным временем, секундомером, таймером, будильниками, календарём, компасом и уровнем. Работает на телефоне и компьютере.">
+<meta name="description" content="TIMES — бесплатные онлайн-часы: точное местное время, секундомер с кругами, таймер обратного отсчёта, будильники, календарь, компас и уровень. Для телефона и компьютера.">
 <meta name="application-name" content="TIMES">
 <meta name="apple-mobile-web-app-title" content="TIMES">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://mashina3000.github.io/Times/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TIMES">
-<meta property="og:title" content="TIMES — онлайн-часы, таймер и секундомер">
-<meta property="og:description" content="Точное время, секундомер, таймер, будильники, календарь, компас и уровень в одном приложении.">
+<meta property="og:title" content="TIMES — точное время онлайн, часы, секундомер и таймер">
+<meta property="og:description" content="Бесплатные онлайн-часы, секундомер с кругами, таймер, будильники, календарь, компас и уровень. Работает на телефоне и компьютере.">
 <meta property="og:url" content="https://mashina3000.github.io/Times/">
 <meta property="og:image" content="https://mashina3000.github.io/Times/icons/times-512.png">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="TIMES — онлайн-часы">
-<meta name="twitter:description" content="Часы, таймер, секундомер и будильники в одном приложении.">
-<title>TIMES — онлайн-часы, таймер, секундомер и будильник</title>
+<meta name="twitter:title" content="TIMES — точное время онлайн, часы и таймер">
+<meta name="twitter:description" content="Бесплатные онлайн-часы, секундомер, таймер, будильники и календарь для телефона и компьютера.">
+<title>TIMES — точное время онлайн, часы, секундомер и таймер</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -36,12 +36,23 @@
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "TIMES",
+  "name": "TIMES — онлайн-часы и инструменты времени",
+  "alternateName": "TIMES",
   "url": "https://mashina3000.github.io/Times/",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "Any",
+  "browserRequirements": "Требуется современный браузер с поддержкой JavaScript",
   "inLanguage": "ru",
-  "description": "Бесплатные онлайн-часы, секундомер, таймер, будильники, календарь, компас и уровень."
+  "isAccessibleForFree": true,
+  "description": "Бесплатные онлайн-часы с местным временем, секундомером с кругами, таймером обратного отсчёта, будильниками, календарём, компасом и уровнем.",
+  "featureList": [
+    "Точное местное время и часовой пояс устройства",
+    "Секундомер с кругами",
+    "Таймер обратного отсчёта",
+    "Несколько будильников",
+    "Календарь с заметками",
+    "Компас и пузырьковый уровень"
+  ]
 }
 </script>
 <style>
@@ -200,6 +211,17 @@ html,body{max-width:100%;overflow-x:hidden;}
 }
 @media(prefers-reduced-motion:reduce){.sidebar,.drawer-backdrop{transition:none;}}
 
+
+.seo-content{margin:28px 0 8px;padding:clamp(20px,3vw,34px);background:var(--panel);border:1px solid var(--line);border-radius:13px;color:var(--text)}
+.seo-content h1{font:500 clamp(26px,3vw,36px) 'Cormorant Garamond',serif;line-height:1.2;margin:0 0 12px}
+.seo-content h2{font:600 17px Manrope,system-ui,sans-serif;margin:0 0 8px;color:var(--accent2)}
+.seo-content p{font-size:13px;line-height:1.8;color:var(--muted);margin:0}
+.seo-content .seo-intro{font-size:14px;max-width:900px;margin-bottom:24px;color:var(--text)}
+.seo-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;margin:20px 0 28px}
+.seo-feature-grid article{padding-top:15px;border-top:1px solid var(--line)}
+.seo-content .seo-note{margin-top:12px;font-size:12px}
+@media(max-width:620px){.seo-feature-grid{grid-template-columns:1fr;gap:15px}.seo-content{padding:20px}}
+
 </style>
 </head>
 <body>
@@ -233,6 +255,21 @@ html,body{max-width:100%;overflow-x:hidden;}
     <div class="panel mini-panel"><div class="section-kicker">МЫСЛЬ О ВРЕМЕНИ</div><p style="font:19px 'Cormorant Garamond',serif;line-height:1.5;margin:15px 0 4px">«Время — самый ценный ресурс».</p><div class="mini-note">Используйте его осознанно.</div></div>
    </div>
   </div>
+  <section class="seo-content" aria-labelledby="about-times-title">
+   <h1 id="about-times-title">TIMES — бесплатные онлайн-часы и инструменты времени</h1>
+   <p class="seo-intro">Смотрите текущее местное время онлайн прямо в браузере. TIMES объединяет аналоговые и цифровые часы, секундомер, таймер обратного отсчёта, будильники и календарь в одном бесплатном приложении для телефона, планшета и компьютера.</p>
+   <div class="seo-feature-grid">
+    <article><h2>Точное время онлайн</h2><p>Часы показывают время, дату и часовой пояс, используя системные часы вашего устройства. Можно переключаться между 12- и 24-часовым форматом.</p></article>
+    <article><h2>Онлайн-секундомер</h2><p>Запускайте и останавливайте секундомер, продолжайте отсчёт и фиксируйте отдельные круги.</p></article>
+    <article><h2>Таймер обратного отсчёта</h2><p>Установите часы, минуты и секунды, чтобы отсчитывать выбранный промежуток времени.</p></article>
+    <article><h2>Онлайн-будильник</h2><p>Создавайте несколько будильников и задавайте им названия. Для звукового сигнала страница должна оставаться открытой.</p></article>
+    <article><h2>Календарь и заметки</h2><p>Просматривайте месяцы и сохраняйте заметки на выбранные даты. Данные остаются в браузере на вашем устройстве.</p></article>
+    <article><h2>Компас и уровень</h2><p>Используйте датчики совместимого устройства для определения направления и проверки наклона поверхности. Доступность зависит от браузера и разрешений.</p></article>
+   </div>
+   <h2>Как пользоваться TIMES</h2>
+   <p>Откройте нужный инструмент в меню: секундомер, таймер, будильники, календарь или компас и уровень. Установка приложения доступна в поддерживаемых браузерах через кнопку «Установить» или меню браузера.</p>
+   <p class="seo-note">TIMES бесплатен. Основные часы и инструменты работают в браузере без регистрации. Будильники и таймер не гарантируют сигнал после закрытия страницы или остановки браузера.</p>
+  </section>
  </section>
  <section class="view" id="view-stopwatch">
   <div class="view-heading"><div><div class="section-kicker">ИНСТРУМЕНТ · 01</div><h1>Секундомер</h1><p>Точный отсчёт времени и сохранение кругов.</p></div></div>
