@@ -365,7 +365,7 @@ const initialView=$('.view.active')?.id?.replace(/^view-/,'');
 navigate(initialView||'home');
 $('#format-toggle').onclick=()=>{settings.format24=!settings.format24;saveSettings();updateClock()};
 $('#fullscreen').onclick=()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(()=>toast('Полный экран недоступен'));else document.exitFullscreen?.()};
-$('#year').textContent=new Date().getFullYear();buildFace();applySettings();updateClock();setInterval(updateClock,250);
+const yearEl=$('#year');if(yearEl)yearEl.textContent=new Date().getFullYear();buildFace();applySettings();updateClock();setInterval(updateClock,250);
 $('#setting-24').onchange=e=>{settings.format24=e.target.checked;saveSettings();updateClock()};
 $('#setting-seconds').onchange=e=>{settings.seconds=e.target.checked;saveSettings();updateClock()};
 $('#setting-sound').onchange=e=>{settings.sound=e.target.checked;saveSettings()};
