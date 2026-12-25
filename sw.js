@@ -1,7 +1,10 @@
-const CACHE = "times-shell-v12";
+const CACHE = "times-shell-v13";
 const ASSETS = [
   "./",
   "./index.html",
+  "./stopwatch.html",
+  "./timer.html",
+  "./alarm.html",
   "./manifest.webmanifest",
   "./favicon.svg",
   "./LICENSE",
