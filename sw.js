@@ -1,4 +1,4 @@
-const CACHE = "times-shell-v11";
+const CACHE = "times-shell-v12";
 const ASSETS = [
   "./",
   "./index.html",
